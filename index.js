@@ -46,5 +46,21 @@ app.get('/komik', async (req, res) => {
 
 app.put('/komik/:id', async (req, res) => {
     const id = req.params.id;
+    const data = req.body;
+
+    try {
+        const komik = await db.Komik.findByPk(id);
+        if (!komik) {
+            return res.status(404).send({ message: 'tidak cihuy gabisa di tambahin'})
+        }
+
+        await komik.update(data);
+        res.send({ message: 'cihuy pisan euy udh gw update nyak', komik });
+    } catch (err) {
+        res.status(500).send(err);
+    }
+});
+
+app.delete('komik/:id' , async (req, res) => {
     
 })

@@ -26,7 +26,7 @@ app.post("/komik", async (req, res) => {
     const data = req.body;
     try {
         const komik = await db.Komik.create(data);
-        res.send(komik);        
+        res.send(komik);
     }
     catch (err) {
         res.send(err);
@@ -41,7 +41,7 @@ app.get('/komik', async (req, res) => {
     catch (err) {
         res.send(err)
     }
-    
+
 });
 
 app.put('/komik/:id', async (req, res) => {
@@ -51,7 +51,7 @@ app.put('/komik/:id', async (req, res) => {
     try {
         const komik = await db.Komik.findByPk(id);
         if (!komik) {
-            return res.status(404).send({ message: 'tidak cihuy gabisa di tambahin'})
+            return res.status(404).send({ message: 'tidak cihuy gabisa di tambahin' })
         }
 
         await komik.update(data);
@@ -61,16 +61,16 @@ app.put('/komik/:id', async (req, res) => {
     }
 });
 
-app.delete('komik/:id' , async (req, res) => {
+app.delete('/komik/:id', async (req, res) => {
     const id = req.params.id;
-    try { 
+    try {
         const komik = await db.Komik.findByPk(id);
         if (!komik) {
-            return res.status(404).send({ message: 'gabisa di apus euy'})
+            return res.status(404).send({ message: 'gabisa di apus euy' })
         }
 
         await komik.destroy();
-        res.send({ message: 'Komik berhasil dihapus'});
+        res.send({ message: 'Komik berhasil dihapus' });
     } catch (err) {
         res.status(500).send(err);
     }

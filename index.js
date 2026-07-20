@@ -15,9 +15,9 @@ db.sequelize.sync()
     .then((result) => {
         app.listen(3000, () => {
             console.log('server na udh start euy');
-        })
+        });
     })
     .catch((err) => {
         console.log(err);
-    })
+    });
 
